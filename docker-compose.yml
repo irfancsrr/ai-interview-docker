@@ -1,0 +1,24 @@
+version: '3.2'
+
+services:
+  server:
+    image: irfanking0111/interview-server:latest
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    networks:
+      - fullstack-net
+  client:
+    image: irfanking0111/interview-client:latest
+    ports:
+      - "5173:3000"
+    depends_on:
+      - server
+    restart: unless-stopped
+    networks:
+      - fullstack-net
+
+
+networks:
+ fullstack-net:
+    driver: bridge
