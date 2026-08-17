@@ -2,16 +2,16 @@ version: '3.2'
 
 services:
   server:
-    image: irfanking0111/interview-server:latest
+    image: irfanking0111/new_gentlemen_backend:latest
     ports:
       - "5000:5000"
     restart: unless-stopped
     networks:
       - fullstack-net
   client:
-    image: irfanking0111/interview-client:latest
+    image: irfanking0111/new_gentlemen_frontend:latest
     ports:
-      - "5173:3000"
+      - "5173:5173"
     depends_on:
       - server
     restart: unless-stopped
